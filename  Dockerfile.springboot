@@ -1,0 +1,29 @@
+# ── Stage 1: Construcción (Build) ─────────────────────────────────────────────
+# Usamos una imagen oficial de Maven con Java 17 para compilar el proyecto
+FROM maven:3.8.8-eclipse-temurin-17 AS build
+WORKDIR /app
+
+# 1. Copiamos el pom.xml para descargar las dependencias primero.
+# Esto optimiza la caché de Docker: si no cambia el pom, no se vuelven a descargar.
+COPY pom.xml .
+RUN mvn dependency:go-offline -B
+
+# 2. Copiamos el código fuente y compilamos el microservicio
+COPY src ./src
+RUN mvn clean package -DskipTests
+
+# ── Stage 2: Ejecución (Run) ──────────────────────────────────────────────────
+# Usamos una imagen ligera de Eclipse Temurin que solo contiene el JRE 17
+FROM eclipse-temurin:17-jre-jammy
+WORKDIR /app
+
+# Copiamos el archivo .jar generado en la etapa anterior
+# El comodín *.jar funciona perfectamente si tu pom genera un único artefacto ejecutable
+COPY --from=build /app/target/*.jar app.jar
+
+# Exponemos el puerto interno por defecto de Spring Boot (8080)
+# Nginx se encargará de redirigir el tráfico aquí según tu arquitectura
+EXPOSE 8080
+
+# Comando para ejecutar la aplicación optimizando el uso de memoria en contenedores
+ENTRYPOINT ["java", "-jar", "app.jar"]

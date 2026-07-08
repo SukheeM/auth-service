@@ -1,95 +1,103 @@
 package com.avisus.auth_service.model;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+
+import java.sql.Timestamp;
+
 @Entity
-@Table(name = "users")
-public class  Usuario {
+@Table(name = "usuarios")
+public class Usuario {
 
-    //pra el autoincrement del id
+    // id_usuario INT -> autoincrement
     @Id
-    @GeneratedValue (strategy = GenerationType.IDENTITY)
-    private Long id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_usuario")
+    private int id;
 
-    private String name;
-    //
-    @Column(nullable = false, unique = true)
-    private String email;
-    //
-    @Column(nullable = false)
-    private String password;
-    //
-    private String role;
+    // nombre VARCHAR(100)
+    @Column(name = "nombre", length = 100, nullable = false)
+    private String nombre;
 
+    // correo VARCHAR(150)
+    @Column(name = "correo", length = 150, nullable = false, unique = true)
+    private String correo;
 
+    // contrasena VARCHAR(255)
+    @Column(name = "contrasena", length = 255, nullable = false)
+    private String contrasena;
 
-    public  Usuario(){
+    // rol ENUM(...)
+    @Enumerated(EnumType.STRING)
+    @Column(name = "rol", nullable = false)
+    private Rol rol;
 
+    // fecha_registro TIMESTAMP
+    @Column(name = "fecha_registro", insertable = false, updatable = false)
+    private Timestamp fechaRegistro;
+
+    public Usuario() {
     }
 
+    // ---- getters y setters ----
 
-    //get
-    public long getId() {
+    public int getId() {
         return id;
     }
 
-
-    //set
-    public void setId(long id) {
+    public void setId(int id) {
         this.id = id;
     }
 
-
-    //get
-    public String getName() {
-        return name;
+    public String getNombre() {
+        return nombre;
     }
 
-
-    //set
-    public void setName(String name) {
-        this.name = name;
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
     }
 
-
-    //get
-    public String getEmail() {
-        return email;
+    public String getCorreo() {
+        return correo;
     }
 
-
-    //set
-    public void setEmail(String email) {
-        this.email = email;
+    public void setCorreo(String correo) {
+        this.correo = correo;
     }
 
-
-    //get
-    public String getPassword() {
-        return password;
+    public String getContrasena() {
+        return contrasena;
     }
 
-
-    //set
-    public void setPassword(String password) {
-        this.password = password;
+    public void setContrasena(String contrasena) {
+        this.contrasena = contrasena;
     }
 
-
-    //get
-    public String getRole() {
-        return role;
+    public Rol getRol() {
+        return rol;
     }
 
-
-    //set
-    public void setRole(String role) {
-        this.role = role;
+    public void setRol(Rol rol) {
+        this.rol = rol;
     }
 
-    
-    
+    public Timestamp getFechaRegistro() {
+        return fechaRegistro;
+    }
+
+    // Enum de roles
+    public enum Rol {
+        ADMIN,
+        EDITOR,
+        USUARIO,
+        admin,
+        editor,
+        usuario
+    }
 }

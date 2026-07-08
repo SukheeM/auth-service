@@ -19,31 +19,32 @@ public class JwtService {
         this.secretKey = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
         this.expiration = expiration;
     }
-public String generarToken(String email) {
-    return Jwts.builder()
-            .subject(email)
-            .issuedAt(new Date())
-            .expiration(new Date(System.currentTimeMillis() + expiration))
-            .signWith(secretKey)
-            .compact();
-}
 
-public String extraerEmail(String token) {
-    return Jwts.parser()
-            .verifyWith(secretKey)
-            .build()
-            .parseSignedClaims(token)
-            .getPayload()
-            .getSubject();
-}
-
-public boolean esValido(String token) {
-    try {
-        extraerEmail(token);
-        return true;
-    } catch (Exception e) {
-        return false;
+    public String generarToken(String email) {
+        return Jwts.builder()
+                .subject(email)
+                .issuedAt(new Date())
+                .expiration(new Date(System.currentTimeMillis() + expiration))
+                .signWith(secretKey)
+                .compact();
     }
-}
+
+    public String extraerEmail(String token) {
+        return Jwts.parser()
+                .verifyWith(secretKey)
+                .build()
+                .parseSignedClaims(token)
+                .getPayload()
+                .getSubject();
+    }
+
+    public boolean esValido(String token) {
+        try {
+            extraerEmail(token);
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
 
 }

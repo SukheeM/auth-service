@@ -19,16 +19,15 @@ public class AuthController {
 
     public AuthController(UsuarioService usuarioService){
         this.usuarioService = usuarioService;
-
     }
 
     @PostMapping("/register")
-    public ResponseEntity<Usuario> registrar (@Valid @RequestBody RegistroRequest request){
+    public ResponseEntity<Usuario> registrar(@Valid @RequestBody RegistroRequest request){
         Usuario user = new Usuario();
-        user.setName(request.getName());
-        user.setEmail(request.getEmail());
-        user.setPassword(request.getPassword());
-        user.setRole("USER");
+        user.setNombre(request.getName());
+        user.setCorreo(request.getEmail());
+        user.setContrasena(request.getPassword());
+        user.setRol(Usuario.Rol.USUARIO);
         //resultado
         return ResponseEntity.status(HttpStatus.CREATED).body(usuarioService.registrar(user));
     }
@@ -36,7 +35,10 @@ public class AuthController {
     @PostMapping("/login")
     public ResponseEntity<String> login(@Valid @RequestBody LoginRequest request){
         return ResponseEntity.ok(usuarioService.login(request));
-
     }
- 
+
+    @GetMapping("/hello")
+    public ResponseEntity<String> hola(){
+        return ResponseEntity.ok("Hello word!");
+    }
 }
